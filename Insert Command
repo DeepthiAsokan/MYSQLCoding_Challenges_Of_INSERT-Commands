@@ -1,0 +1,46 @@
+// Creating a DataBase 
+
+create database Bookstore;
+use  Bookstore;
+create table Books(
+Book_id int primary key,
+Title varchar(100) not null,
+Author varchar(50) not null,
+ISBN varchar(20) unique,
+Price decimal(8,2) check(Price>0)
+);
+
+// Creating an another Table 
+use Bookstore;
+create table Orders(
+Book_id int,
+Orderid int primary key,
+foreign key (Book_id) references Books(Book_id)
+); 
+
+// Inserting the Data in Book Table
+
+insert into Books(Book_id, Title,Author,ISBN,Price)
+values(1001,'The Life of Lessons', 'John', 10,250);
+
+// Inserting more data 
+
+insert into Books values(1002,'The Little Princess','Rose',11,300),
+insert into Books values(1003, 'Best of Everything','Sam',12,700),
+insert into Books values(1004,'Perfect','Jonny',13,400),
+insert into Books values(1005,'TimeTreke', 'Geogerge',14,1000),
+insert into Books values(1006,'Well Being','Elena',15,550);
+
+// Inserting the data into Orders Table
+
+insert into Orders(Book_id,Orderid)
+values(1005,105);
+
+insert into Orders values(1006,106);
+insert into Orders values(1003,103);
+
+
+
+
+
+
